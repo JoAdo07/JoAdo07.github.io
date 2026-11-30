@@ -1,132 +1,203 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="JoAdo07 — developer portfolio focused on AI, automation, and practical software.">
-  <title>JoAdo07 — Developer Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="JoAdo07 — developer building AI tools, automation, and useful open-source software.">
+  <title>JoAdo07 — Developer</title>
+  <style>
+    :root{color-scheme:light;--ink:#171717;--muted:#707070;--line:#e9e9e6;--paper:#fff;--soft:#fafaf8;--green:#216e39;--pale:#ebedf0;--accent:#287a46}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:22px}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    main{max-width:780px;margin:0 auto;padding:26px 24px 80px}
+    nav{display:flex;justify-content:space-between;align-items:center;gap:18px;color:var(--muted);font-size:13px}
+    nav div{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+    nav a{text-decoration:none}nav a:hover,nav a:focus-visible{color:var(--ink)}
+    .nav-brand{font-weight:700;color:var(--ink);letter-spacing:-.03em}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:28px;align-items:center;margin:72px 0 62px}
+    h1{font-size:43px;line-height:1.08;letter-spacing:-.055em;margin:0 0 12px;font-weight:720}
+    .hero p{margin:0 0 13px;max-width:62ch}.hero .lead{font-size:16px}.muted{color:var(--muted)}
+    .avatar{width:108px;height:108px;border-radius:50%;border:1px solid var(--line);display:block}
+    .socials{display:flex;gap:15px;margin-top:18px;font-size:13px}.socials a{text-decoration:none;border-bottom:1px solid #c9c9c4}.socials a:hover{border-color:var(--ink)}
+    h2{font-size:17px;font-weight:680;letter-spacing:-.02em;margin:48px 0 5px}
+    .section-note{font-size:13px;color:var(--muted);margin:0 0 17px}
+    .github-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0 12px;font-size:13px}
+    .github-head a{text-decoration:none;font-weight:600}.year-select{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 9px;color:var(--ink);font:inherit}
+    .graph-shell{border:1px solid var(--line);border-radius:9px;padding:16px 14px 12px;overflow:hidden}
+    .month-row{display:grid;grid-template-columns:repeat(12,1fr);margin:0 0 6px 26px;color:var(--muted);font-size:10px}
+    .month-row span{white-space:nowrap}.graph-layout{display:grid;grid-template-columns:20px 1fr;gap:7px;align-items:start}
+    .weekdays{height:94px;display:flex;flex-direction:column;justify-content:space-around;color:var(--muted);font-size:9px}
+    .contrib-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);grid-auto-columns:minmax(0,1fr);gap:3px;min-width:0}
+    .day{display:block;width:100%;height:100%;background:var(--pale);border-radius:2px}.day.l1{background:#9be9a8}.day.l2{background:#40c463}.day.l3{background:#30a14e}.day.l4{background:#216e39}.day.pad{visibility:hidden}
+    .graph-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 0 27px;color:var(--muted);font-size:11px}
+    .legend{display:flex;align-items:center;gap:4px}.legend .day{width:10px;height:10px}
+    .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}
+    .card{border:1px solid var(--line);border-radius:10px;padding:17px;background:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+    .card:hover{transform:translateY(-2px);border-color:#d6d6d1;box-shadow:0 8px 22px rgba(0,0,0,.045)}
+    .card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--tone,#8dbb75)}
+    .tag{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+    .card h3{font-size:15px;line-height:1.3;letter-spacing:-.02em;margin:0 0 6px}.card p{font-size:12.5px;line-height:1.55;color:var(--muted);margin:0 0 13px}
+    .card a{font-size:12px;font-weight:600;text-decoration:none;border-bottom:1px solid #c9c9c4}.card a:hover{border-color:var(--ink)}
+    .categories{display:grid;gap:9px;margin-top:18px}
+    details{border:1px solid var(--line);border-radius:9px;background:#fff}
+    summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px;font-weight:630;font-size:13px}
+    summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:18px;font-weight:400;color:var(--muted)}details[open] summary::after{content:"−"}
+    summary span{font-size:11px;font-weight:400;color:var(--muted);margin-left:auto}
+    .detail-content{border-top:1px solid var(--line);padding:4px 16px 13px}
+    .repo-row{padding:10px 0;border-bottom:1px solid #f0f0ee}.repo-row:last-child{border-bottom:0}.repo-row a{font-size:13px;font-weight:600;text-decoration:none}.repo-row a:hover{text-decoration:underline}.repo-row p{font-size:12px;color:var(--muted);margin:2px 0 0;line-height:1.5}
+    .about{border-top:1px solid var(--line);margin-top:52px;padding-top:25px}.about p{max-width:68ch;color:#555;margin:8px 0 17px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chips span{padding:4px 9px;background:var(--soft);border:1px solid var(--line);border-radius:999px;font-size:11px;color:#555}
+    footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:17px;margin-top:48px;color:var(--muted);font-size:11px}footer a{text-decoration:none}
+    @media(max-width:560px){main{padding:20px 17px 58px}nav{align-items:flex-start}nav div{gap:13px}.hero{grid-template-columns:1fr 72px;gap:16px;margin:52px 0 45px}h1{font-size:36px}.avatar{width:70px;height:70px}.work-grid{grid-template-columns:1fr}.graph-shell{padding:12px 8px 10px}.contrib-grid{grid-template-rows:repeat(7,9px);gap:2px}.day{border-radius:1px}.weekdays{height:80px}.month-row{font-size:8px;margin-left:23px}.graph-foot{margin-left:23px;font-size:10px}summary{padding:13px 12px}summary span{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
 </head>
 <body>
-  <div class="grain"></div>
-  <nav class="nav">
-    <a class="brand" href="#top" aria-label="JoAdo07 home"><span class="brand-dot"></span>JoAdo07</a>
-    <div class="nav-links">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a class="github-link" href="https://github.com/JoAdo07" target="_blank" rel="noreferrer">GitHub ↗</a>
-    </div>
+<main id="top">
+  <nav aria-label="Main navigation">
+    <div><a class="nav-brand" href="#top">JoAdo07</a><a href="#github">GitHub</a><a href="#work">Work</a><a href="#about">About</a></div>
+    <div><a href="https://github.com/JoAdo07" target="_blank" rel="noopener noreferrer">Profile ↗</a></div>
   </nav>
 
-  <main id="top">
-    <header class="hero">
-      <div class="status"><span></span> Open to interesting projects</div>
-      <h1>I build tools that make<br><em>complex things simple.</em></h1>
-      <p class="hero-copy">Developer exploring AI, automation, and local-first software.<br class="desktop-break"> Turning ambitious ideas into practical products.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="#work">Explore my work <span>↓</span></a>
-        <a class="button ghost" href="https://github.com/JoAdo07" target="_blank" rel="noreferrer">View GitHub <span>↗</span></a>
-      </div>
-      <div class="hero-orbit" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="orbit-core"><span>{ }</span></div>
-      </div>
-    </header>
+  <header class="hero">
+    <div>
+      <h1>Hi, I’m Johan.</h1>
+      <p class="lead">I build software, explore AI, and make useful tools.</p>
+      <p class="muted">My projects range from AI agents and automation to developer utilities and creative applications. I like turning interesting ideas into things people can use.</p>
+      <div class="socials"><a href="https://github.com/JoAdo07" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#work">Selected work ↓</a></div>
+    </div>
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/185698567?v=4" alt="JoAdo07 GitHub avatar" width="108" height="108">
+  </header>
 
-    <section class="ticker" aria-label="Technology interests">
-      <div>AI &amp; agents <b>✦</b> Automation <b>✦</b> Developer tools <b>✦</b> Local-first software <b>✦</b> Open source <b>✦</b></div>
-    </section>
+  <section id="github" aria-labelledby="github-title">
+    <h2 id="github-title">GitHub activity</h2>
+    <p class="section-note">A snapshot of public contribution activity on GitHub.</p>
+    <div class="graph-shell">
+      <div class="github-head"><a href="https://github.com/JoAdo07" target="_blank" rel="noopener noreferrer">JoAdo07 on GitHub ↗</a><label><span class="muted">Year </span><select class="year-select" id="year-select" aria-label="Select contribution year"></select></label></div>
+      <div class="month-row" id="months" aria-hidden="true"></div>
+      <div class="graph-layout"><div class="weekdays" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div><div class="contrib-grid" id="graph" role="img" aria-label="GitHub contributions calendar"></div></div>
+      <div class="graph-foot"><span id="contrib-total" aria-live="polite">Loading contribution data…</span><span class="legend">Less <i class="day"></i><i class="day l1"></i><i class="day l2"></i><i class="day l3"></i><i class="day l4"></i> More</span></div>
+    </div>
+  </section>
 
-    <section class="work-section" id="work">
-      <div class="section-heading">
-        <div><span class="eyebrow">01 / SELECTED WORK</span><h2>Built with purpose.</h2></div>
-        <p>A selection of projects spanning AI agents, research, compliance, developer tooling, and media.</p>
-      </div>
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Selected work</h2>
+    <p class="section-note">A few projects from my repositories. Browse my <a href="https://github.com/JoAdo07?tab=repositories" target="_blank" rel="noopener noreferrer">full repository list ↗</a>.</p>
+    <div class="work-grid">
+      <article class="card" style="--tone:#b29de8"><div class="card-top"><i class="dot"></i><span class="tag">AI research</span></div><h3>last30days-skill</h3><p>Researches a topic across Reddit, X, YouTube, Hacker News, Polymarket, and the web, then creates a grounded summary.</p><a href="https://github.com/JoAdo07/last30days-skill" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></article>
+      <article class="card" style="--tone:#92c77b"><div class="card-top"><i class="dot"></i><span class="tag">AI tooling</span></div><h3>LoopForge</h3><p>Self-hosted workflows for coding-agent delivery, with orchestration and human approval gates.</p><a href="https://github.com/JoAdo07/LoopForge" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></article>
+      <article class="card" style="--tone:#ef9c83"><div class="card-top"><i class="dot"></i><span class="tag">Developer tools</span></div><h3>App Store Compliance</h3><p>A practical pre-submission playbook with rejection patterns, privacy checks, and tracked deadlines.</p><a href="https://github.com/JoAdo07/app-store-compliance" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></article>
+      <article class="card" style="--tone:#91a7df"><div class="card-top"><i class="dot"></i><span class="tag">Media</span></div><h3>AutoShorts</h3><p>Creates vertical clips from long-form gameplay footage using AI scene analysis and GPU-accelerated rendering.</p><a href="https://github.com/JoAdo07/autoshorts" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></article>
+    </div>
+    <div class="categories" aria-label="More project categories">
+      <details><summary>AI, agents &amp; automation <span>Explore projects</span></summary><div class="detail-content">
+        <div class="repo-row"><a href="https://github.com/JoAdo07/paper-orchestra" target="_blank" rel="noopener noreferrer">PaperOrchestra ↗</a><p>A multi-agent framework for automated AI research paper writing.</p></div>
+        <div class="repo-row"><a href="https://github.com/JoAdo07/ha-mcp" target="_blank" rel="noopener noreferrer">Home Assistant MCP ↗</a><p>Configure and automate Home Assistant with AI assistants.</p></div>
+        <div class="repo-row"><a href="https://github.com/JoAdo07/openrig" target="_blank" rel="noopener noreferrer">OpenRig ↗</a><p>A multi-agent harness that runs Claude Code and Codex together.</p></div>
+        <div class="repo-row"><a href="https://github.com/JoAdo07/context-mode" target="_blank" rel="noopener noreferrer">Context Mode ↗</a><p>Context-window optimization and session memory for AI coding agents.</p></div>
+      </div></details>
+      <details><summary>Apps &amp; creative tools <span>Explore projects</span></summary><div class="detail-content">
+        <div class="repo-row"><a href="https://github.com/JoAdo07/VoiceStudio" target="_blank" rel="noopener noreferrer">VoiceStudio ↗</a><p>A local-first voice generation, dubbing, and transcription application.</p></div>
+        <div class="repo-row"><a href="https://github.com/JoAdo07/Ghost-Downloader-3" target="_blank" rel="noopener noreferrer">Ghost Downloader 3 ↗</a><p>A general-purpose download manager.</p></div>
+        <div class="repo-row"><a href="https://github.com/JoAdo07/ELigtas" target="_blank" rel="noopener noreferrer">ELigtas ↗</a><p>An AI app for organizing saved videos and social posts into topic collections.</p></div>
+      </div></details>
+      <details><summary>Developer tools &amp; open source <span>Explore projects</span></summary><div class="detail-content">
+        <div class="repo-row"><a href="https://github.com/JoAdo07/it-tools" target="_blank" rel="noopener noreferrer">IT Tools ↗</a><p>A collection of handy online tools for developers.</p></div>
+        <div class="repo-row"><a href="https://github.com/JoAdo07/modern-web-guidance-src" target="_blank" rel="noopener noreferrer">Modern Web Guidance ↗</a><p>Guidance to help coding agents follow modern web best practices.</p></div>
+        <div class="repo-row"><a href="https://github.com/JoAdo07/lucebox" target="_blank" rel="noopener noreferrer">Lucebox ↗</a><p>An inference engine for heterogeneous hardware and consumer GPUs.</p></div>
+      </div></details>
+    </div>
+  </section>
 
-      <div class="projects">
-        <article class="project featured">
-          <div class="project-visual visual-research">
-            <div class="window">
-              <div class="window-bar"><i></i><i></i><i></i><span>research.query</span></div>
-              <div class="search-line"><span>⌕</span> researching current trends…</div>
-              <div class="source-grid"><div></div><div></div><div></div><div></div></div>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>AI RESEARCH</span><span>01</span></div>
-            <h3>last30days-skill</h3>
-            <p>Grounded research across Reddit, X, YouTube, Hacker News, Polymarket, and the web—synthesized into a clear summary.</p>
-            <a href="https://github.com/JoAdo07/last30days-skill" target="_blank" rel="noreferrer">View project <span>↗</span></a>
-          </div>
-        </article>
+  <section class="about" id="about">
+    <h2>About</h2>
+    <p>I’m a curious developer learning by building. I’m interested in AI and agent workflows, software that runs close to its users, and thoughtful tools that solve real problems. This site highlights a small selection of work; my GitHub profile has more experiments and projects.</p>
+    <div class="chips"><span>AI &amp; agents</span><span>Automation</span><span>Developer tools</span><span>Open source</span><span>Python</span><span>JavaScript</span><span>TypeScript</span></div>
+  </section>
 
-        <article class="project">
-          <div class="project-visual visual-orchestration">
-            <div class="node-map"><span class="node n1">CLA</span><span class="node n2">CTX</span><span class="node n3">AGT</span><span class="node n4">OUT</span><i></i><i></i><i></i></div>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>AGENT ORCHESTRATION</span><span>02</span></div>
-            <h3>LoopForge</h3>
-            <p>Self-hosted workflows for coding agents, bringing human approval gates into automated delivery pipelines.</p>
-            <a href="https://github.com/JoAdo07/LoopForge" target="_blank" rel="noreferrer">View project <span>↗</span></a>
-          </div>
-        </article>
+  <footer><span>© <span id="year-now"></span> JoAdo07</span><a href="https://github.com/JoAdo07" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a></footer>
+</main>
+<script>
+(() => {
+  const user = 'JoAdo07';
+  const api = `https://github-contributions-api.jogruber.de/v4/${user}`;
+  const select = document.getElementById('year-select');
+  const grid = document.getElementById('graph');
+  const months = document.getElementById('months');
+  const totalLabel = document.getElementById('contrib-total');
+  const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('year-now').textContent = new Date().getFullYear();
+  let totals = {};
+  let contributionDays = [];
+  let chosenYear = new Date().getFullYear();
+  const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 
-        <article class="project">
-          <div class="project-visual visual-compliance">
-            <div class="shield"><span>✓</span></div>
-            <div class="compliance-card"><b>117</b><small>REJECTION PATTERNS</small></div>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>DEV WORKFLOW</span><span>03</span></div>
-            <h3>App Store Compliance</h3>
-            <p>A pre-submission guard for Apple App Store and Google Play releases, with privacy and legal deadline checks.</p>
-            <a href="https://github.com/JoAdo07/app-store-compliance" target="_blank" rel="noreferrer">View project <span>↗</span></a>
-          </div>
-        </article>
+  function render(year) {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const first = new Date(year,0,1);
+    const last = year === today.getFullYear() ? today : new Date(year,11,31);
+    const start = new Date(first); start.setDate(first.getDate() - first.getDay());
+    const count = Math.floor((last - start) / 86400000) + 1;
+    const columns = Math.ceil(count / 7);
+    const byDate = new Map(contributionDays.map(item => [item.date,item]));
+    grid.innerHTML = ''; months.innerHTML = '';
+    grid.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
+    months.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
+    let total = 0;
+    for (let i=0; i<count; i++) {
+      const date = new Date(start); date.setDate(start.getDate()+i);
+      if (date.getDay() === 1) {
+        const label = document.createElement('span');
+        label.textContent = monthNames[date.getMonth()];
+        label.style.gridColumn = `${Math.floor(i/7)+1} / span 1`;
+        months.appendChild(label);
+      }
+      const cell = document.createElement('i');
+      cell.className = 'day';
+      if (date < first || date > last) cell.classList.add('pad');
+      else {
+        const entry = byDate.get(key(date));
+        const amount = entry ? entry.count : 0;
+        total += amount;
+        if (entry && entry.level) cell.classList.add(`l${entry.level}`);
+        cell.title = `${amount} contribution${amount===1?'':'s'} on ${monthNames[date.getMonth()]} ${date.getDate()}, ${year}`;
+      }
+      grid.appendChild(cell);
+    }
+    const reported = totals[year];
+    totalLabel.textContent = `${Number.isFinite(reported) ? reported : total} contributions in ${year}`;
+    grid.setAttribute('aria-label',`GitHub contributions calendar for ${year}`);
+  }
 
-        <article class="project">
-          <div class="project-visual visual-media">
-            <div class="media-stack"><div></div><div></div><div></div><span>▶</span></div>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>MULTIMEDIA AI</span><span>04</span></div>
-            <h3>Autoshorts</h3>
-            <p>AI-assisted vertical clip generation from long-form gameplay, with scene analysis and GPU-accelerated rendering.</p>
-            <a href="https://github.com/JoAdo07/autoshorts" target="_blank" rel="noreferrer">View project <span>↗</span></a>
-          </div>
-        </article>
-      </div>
+  function setYears() {
+    const current = new Date().getFullYear();
+    const years = Object.keys(totals).map(Number).filter(Number.isFinite).sort((a,b)=>b-a);
+    if (!years.includes(current)) years.unshift(current);
+    select.innerHTML = '';
+    years.forEach(year => {
+      const option = document.createElement('option'); option.value = year; option.textContent = year;
+      if (year === chosenYear) option.selected = true;
+      select.appendChild(option);
+    });
+  }
 
-      <a class="all-projects" href="https://github.com/JoAdo07?tab=repositories" target="_blank" rel="noreferrer"><span>View all repositories</span><b>↗</b></a>
-    </section>
-
-    <section class="about" id="about">
-      <div class="about-label"><span class="eyebrow">02 / ABOUT</span></div>
-      <div class="about-content">
-        <h2>Curious by nature.<br><em>Practical by choice.</em></h2>
-        <p>I’m a developer who enjoys working at the intersection of artificial intelligence, automation, and accessible software. My work explores how technology can make everyday tasks faster, easier, and more useful.</p>
-        <div class="skills">
-          <span>Python</span><span>JavaScript</span><span>TypeScript</span><span>AI Agents</span><span>Automation</span><span>Local-first apps</span><span>Open source</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact">
-      <span class="eyebrow">03 / CONNECT</span>
-      <h2>Let’s build something<br><em>worth making.</em></h2>
-      <a class="button primary" href="https://github.com/JoAdo07" target="_blank" rel="noreferrer">Follow on GitHub <span>↗</span></a>
-    </section>
-  </main>
-
-  <footer>
-    <a class="brand" href="#top"><span class="brand-dot"></span>JoAdo07</a>
-    <p>© 2026 — Built on GitHub</p>
-  </footer>
-  <script src="script.js"></script>
+  select.addEventListener('change', () => { chosenYear = Number(select.value); render(chosenYear); });
+  totals[chosenYear] = 0;
+  setYears(); render(chosenYear);
+  fetch(api).then(response => { if (!response.ok) throw new Error('Contribution data unavailable'); return response.json(); })
+    .then(data => {
+      if (!data || !Array.isArray(data.contributions)) throw new Error('Unexpected contribution data');
+      totals = data.total || {};
+      contributionDays = data.contributions;
+      if (!Object.keys(totals).length) totals[chosenYear] = 0;
+      if (!Object.prototype.hasOwnProperty.call(totals, chosenYear)) chosenYear = Math.max(...Object.keys(totals).map(Number));
+      setYears(); select.value = String(chosenYear); render(chosenYear);
+    })
+    .catch(() => { totalLabel.textContent = 'Contribution details unavailable — visit my GitHub profile'; });
+})();
+</script>
 </body>
 </html>
